@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Мафия</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", sans-serif;
+      background: #1e1f22;
+      color: #f2f3f5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      width: min(520px, calc(100% - 32px));
+      background: #2b2d31;
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.35);
+    }
+    h1 { margin: 0 0 8px; font-size: 28px; }
+    p { margin: 0 0 18px; color: #b5bac1; line-height: 1.45; }
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 650;
+      cursor: pointer;
+      background: #5865f2;
+      color: white;
+    }
+    #status { margin-top: 16px; font-size: 14px; color: #dbdee1; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Мафия</h1>
+    <p>Мини-приложение киноклуба игр. Лобби, роли и ход партии будут здесь.</p>
+    <button id="join">Войти в лобби</button>
+    <div id="status">Ожидание Discord…</div>
+  </div>
+  <script src="https://unpkg.com/@discord/embedded-app-sdk@1.5.0/dist/discord-embedded-app-sdk.global.js"></script>
+  <script>
+    const status = document.getElementById("status");
+    const Discord = window.DiscordSDK || window.discordEmbeddedAppSdk;
+    async function boot() {
+      try {
+        if (!Discord) {
+          status.textContent = "Открой это окно как Activity в Discord.";
+          return;
+        }
+        const sdk = new Discord.DiscordSDK(new URLSearchParams(location.search).get("client_id") || "");
+        await sdk.ready();
+        status.textContent = "Activity подключена. Можно собирать лобби.";
+      } catch (e) {
+        status.textContent = "Страница жива. Полное подключение будет после URL в портале.";
+      }
+    }
+    document.getElementById("join").onclick = () => {
+      status.textContent = "Лобби пока пустое. Следующий шаг — набор игроков.";
+    };
+    boot();
+  </script>
+</body>
+</html>
